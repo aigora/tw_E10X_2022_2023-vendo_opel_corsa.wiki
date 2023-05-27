@@ -1,8 +1,44 @@
 # PROYECTO AIGORA
 Bienvenido/a a la wiki de nuestro trabajo, en este trabajo vamos a realizar un proyecto que analizara los datos de un fichero/archivo .csv que es la generación mensual por cada tipo de energía en España para trabajar con ellos, ya sea haciendo cálculos estadísticos, ordenación de valores, introducción de nuevos números...
 
+Todos los datos que hay en dicho fichero .csv los hemos conseguido obtener a traves de vectores de estructuras, que son las siguientes:
 
-Esta imagen corresponde al principio del programa, donde hay una breve introducción y un menú en el que puedes elegir lo que quieres realizar.![imagen del menu](https://github.com/aigora/tw_E10X_2022_2023-vendo_opel_corsa/blob/master/images/imagen_del_menu.png)Este menu se ha hecho con una funcion del tipo void de esta forma:
+Esta estructura nos permite almacenar la fecha exacta de cada dato.
+```
+typedef struct dia
+{
+    int mes[24];
+    int year[24];
+} dia;
+```
+
+Esta estructura nos permite almacenar el nombre de cada energía del fichero.
+```
+typedef struct nombre
+{
+    char nombre[50];
+} nombre;
+```
+
+Esta otra estructura almacena cada tipo de energía en un vector de 17 posiciones.
+```
+typedef struct data
+{
+    double energia[17];
+} data;
+```
+
+Esta última estructura hace que podamos almacenar cada numero de fichero con su mes, año y tipo de energía.
+```
+typedef struct resultados_guardados
+{
+    nombre energia;
+    int mes, year;
+    double resultados;
+} resultados_guardados;
+```
+
+Esta imagen corresponde al principio del programa, donde hay una breve introducción y un menú en el que puedes elegir lo que quieres realizar.![imagen del menu](https://github.com/aigora/tw_E10X_2022_2023-vendo_opel_corsa/blob/master/images/imagen_del_menu.png)Este menú se ha hecho con una función del tipo void de esta forma:
 ```
 void menu(void)
 {
@@ -14,7 +50,7 @@ void menu(void)
 ```
 ## Al seleccionar la primera opción, 'Cálculos estadísticos' 
 Nos llevara a otro menú que nos dará otras opciones:
-![Menu estadistica](https://github.com/aigora/tw_E10X_2022_2023-vendo_opel_corsa/blob/master/images/menu_estadistica.png) En este segundo menu nos da tres opciones puramente estadísticas, este menú esta codificado con un switch case que nos permite dividir cada resultado por mes y año.
+![Menu estadistica](https://github.com/aigora/tw_E10X_2022_2023-vendo_opel_corsa/blob/master/images/menu_estadistica.png) En este segundo menú nos da tres opciones puramente estadísticas, este menú esta codificado con un switch case que nos permite dividir cada resultado por mes y año.
 ```
 case '1':
     for (i=0; i<24; i++)
@@ -26,10 +62,9 @@ case '1':
     system("pause");
     break;
 ```
-Este es un ejemplo de como es el caso 1 que es el de los valores máximos, el del mínimo y el de la media con similares pero con una función diferente.
+Este es un ejemplo de como es el caso 1 que es el de los valores máximos.
 
-
-Ejemplo de la función máximo:
+Ejemplo de la función que selecciona al número máximo:
 ```
 void maximo(double vector[], int n, double *max)
 {
@@ -43,6 +78,36 @@ void maximo(double vector[], int n, double *max)
         }
     }
 } 
+```
+
+Ejemplo de la función que selecciona al número mínimo:
+```
+void minimo(double vector[], int n, double *min)
+{
+    *min=vector[0];
+    int i;
+    for (i=0; i<n; i++)
+    {
+        if(vector[i] < *min)
+        {
+            *min = vector[i];
+        }
+    }
+}
+```
+
+Ejemplo de la función que realiza la media de todos los numeros:
+```
+void media(double vector[], int n, double *med)
+{
+    int i;
+    double result_suma=0;
+    for(i = 0; i<n; i++)
+    {
+        result_suma = result_suma + vector[i];
+    }
+    *med = result_suma / n;
+}
 ```
 
 ## Al seleccionar la opción número 2,'Carga de nuevos datos'
@@ -110,6 +175,27 @@ void ordena_menor(double v[], int n)
                 mayor=v[j];
                 v[j]=v[i];
                 v[i]=mayor;
+            }
+        }
+    }
+}
+```
+
+Y el código que ordena de mayor a menor es el siguiente:
+```
+void ordena_mayor(double v[], int n)
+{
+    int i, j;
+    float menor;
+    for (i=0; i<n; i++)
+    {
+        for (j=0; j<i; j++)
+        {
+            if(v[j]<v[i])
+            {
+                menor=v[j];
+                v[j]=v[i];
+                v[i]=menor;
             }
         }
     }
